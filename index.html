@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arabic Adventure Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loading-screen" class="screen active">
+        <div class="loader-container">
+            <div class="desert-sun"></div>
+            <div class="pyramid-loader"></div>
+            <h2>Menyediakan Pengembaraan...</h2>
+            <div class="progress-bar-container"><div id="loading-progress" class="progress-bar"></div></div>
+        </div>
+    </div>
+
+    <div id="main-menu" class="screen">
+        <div class="desert-bg animate-bg">
+            <div class="cloud c1"></div>
+            <div class="cloud c2"></div>
+            <div class="sand-wind"></div>
+        </div>
+        <div class="menu-content glass-card">
+            <h1 class="game-title">Arabic Adventure Quest</h1>
+            <p class="game-subtitle">Jom belajar Sorof Bahasa Arab melalui pengembaraan yang menyeronokkan!</p>
+            
+            <div class="high-score-badge">🏆 Skor Tertinggi: <span id="high-score-val">0</span></div>
+
+            <div class="menu-buttons">
+                <button id="btn-start" class="btn btn-primary animate-pulse">Mula Mengembara</button>
+                <button id="btn-instructions" class="btn btn-secondary">Arahan</button>
+            </div>
+        </div>
+        <div class="audio-control-container">
+            <button id="btn-toggle-sound" class="btn-round">🔊</button>
+            <button id="btn-fullscreen" class="btn-round">📺</button>
+        </div>
+    </div>
+
+    <div id="instruction-screen" class="screen modal-overlay hidden">
+        <div class="modal-card glass-card">
+            <h2>Pedoman Pengembara</h2>
+            <p>Selamat datang ke Bumi Sorof! Tugas anda adalah melepasi cabaran morfologi Arab:</p>
+            <ul class="instruction-list">
+                <li><strong>Tahap 1:</strong> Kenali <em>Isim Fa'il</em> (Pelaku) untuk membuka Pintu Purba.</li>
+                <li><strong>Tahap 2:</strong> Cari <em>Sighah Mubalaghah</em> (Penyangatan) untuk membuka Peti Karun.</li>
+                <li><strong>Tahap 3:</strong> Pilih <em>Sifat Musyabbahah</em> (Sifat Kekal) dalam Gua Rahsia.</li>
+                <li><strong>Bos Akhir:</strong> Kalahkan Raksasa Sorof dengan mengelaskan semua jenis perkataan!</li>
+            </ul>
+            <p>❤️ Anda mempunyai 3 nyawa. ⏱️ 30 saat bagi setiap soalan. 💡 Gunakan 3 Bantuan (Hint) dengan bijak!</p>
+            <button id="btn-close-instructions" class="btn btn-secondary">Faham</button>
+        </div>
+    </div>
+
+    <div id="transition-screen" class="screen hidden">
+        <div class="transition-content">
+            <h2 id="transition-title">Menuju ke Destinasi...</h2>
+            <div class="character-walk-container">
+                <div class="character-sprite">🚶‍♂️</div>
+            </div>
+            <p id="transition-subtitle">Sediakan diri anda!</p>
+        </div>
+    </div>
+
+    <div id="game-container" class="screen hidden">
+        <div id="level-theme-bg" class="desert-bg level-1-bg"></div>
+
+        <header class="game-header glass-card">
+            <div class="status-item">
+                <span class="status-label">Tahap:</span>
+                <span id="display-level" class="status-value">1</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Nyawa:</span>
+                <span id="display-lives" class="status-value">❤️❤️❤️</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Skor:</span>
+                <span id="display-score" class="status-value">0</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Masa:</span>
+                <span id="display-timer" class="status-value highlight-timer">30s</span>
+            </div>
+            <div class="header-controls">
+                <button id="btn-hint" class="btn-action">💡 <span id="hint-count">3</span></button>
+                <button id="btn-pause" class="btn-action">⏸️</button>
+            </div>
+        </header>
+
+        <div class="level-progress-container">
+            <div id="level-progress-bar" class="level-progress"></div>
+        </div>
+
+        <div id="boss-container" class="boss-area hidden glass-card">
+            <div class="boss-header">
+                <h3>👾 RAKSANSA SOROF (BOS AKHIR)</h3>
+                <div class="boss-hp-bar-container">
+                    <div id="boss-hp" class="boss-hp-bar" style="width: 100%;"></div>
+                </div>
+                <span id="boss-hp-text">HP: 15 / 15</span>
+            </div>
+        </div>
+
+        <main class="question-area">
+            <div class="question-card glass-card">
+                <div id="question-context" class="q-context">Kata Dasar: كتب</div>
+                <div id="question-text" class="q-text">Pilih اسم الفاعل yang betul.</div>
+                
+                <div class="visual-feedback-container">
+                    <div id="ancient-door" class="door closed hidden">
+                        <div class="door-leaf left"></div>
+                        <div class="door-leaf right"></div>
+                    </div>
+                    <div id="treasure-chest" class="chest closed hidden">🎁</div>
+                    <div id="boss-sprite" class="boss-graphic hidden">👹</div>
+                    <div id="effect-layer" class="effect-layer"></div>
+                </div>
+
+                <div id="choices-container" class="choices-grid">
+                    </div>
+            </div>
+        </main>
+
+        <div id="feedback-overlay" class="feedback-panel hidden glass-card">
+            <h3 id="feedback-title">Tepat Sekali!</h3>
+            <p id="feedback-desc">Penjelasan ilmu sorof di sini.</p>
+            <button id="btn-next-question" class="btn btn-primary">Seterusnya</button>
+        </div>
+    </div>
+
+    <div id="pause-screen" class="screen modal-overlay hidden">
+        <div class="modal-card glass-card">
+            <h2>Permainan Dijeda</h2>
+            <button id="btn-resume" class="btn btn-primary">Sambung</button>
+            <button id="btn-quit" class="btn btn-secondary">Menu Utama</button>
+        </div>
+    </div>
+
+    <div id="ending-screen" class="screen hidden">
+        <div class="desert-bg final-bg"></div>
+        <div class="ending-card glass-card">
+            <h1 id="ending-title">🎉 Tahniah!</h1>
+            <p id="ending-subtitle">Anda telah berjaya menamatkan Arabic Adventure Quest!</p>
+            
+            <div class="badge-display" id="badge-zone">
+                </div>
+
+            <table class="stats-table">
+                <tr><td>Skor Akhir:</td><td id="end-score" class="bold">0</td></tr>
+                <tr><td>Masa Diambil:</td><td id="end-time" class="bold">0s</td></tr>
+                <tr><td>Gred Pangkat:</td><td><span id="end-rank" class="rank-badge">S</span></td></tr>
+            </table>
+
+            <button id="btn-restart" class="btn btn-primary animate-pulse">Main Semula</button>
+        </div>
+    </div>
+
+</body>
+</html>
